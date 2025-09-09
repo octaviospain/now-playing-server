@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Now Playing Widget</title>
+    <link rel="stylesheet" href="/widget.css">
+</head>
+<body>
+<div id="now-playing-widget" class="widget-container">
+    <div class="album-art-container">
+        <img id="album-art" class="album-art" src="" alt="Album Art" style="display: none;" onerror="this.style.display='none'; document.getElementById('music-note').style.display='block';">
+        <div class="music-note" id="music-note">♪</div>
+    </div>
+    <div class="track-info">
+        <div class="track-title" id="track-title">Loading...</div>
+        <div class="track-artist" id="track-artist"></div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="time-info">
+                <span id="current-time">0:00</span>
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/widget.js"></script>
+</body>
+</html>

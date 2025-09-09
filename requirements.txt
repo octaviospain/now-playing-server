@@ -1,0 +1,6 @@
+# Now Playing Server for OBS Studio
+# Python standard library only - no external dependencies required
+# 
+# System requirements:
+# - playerctl
+# - Python 3.7+

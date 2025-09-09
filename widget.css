@@ -1,0 +1,202 @@
+/* Now Playing Widget Styles with Album Art and Progress Bar */
+
+/* Transparency Control - Adjust these alpha values (0.0 = fully transparent, 1.0 = fully opaque) */
+:root {
+    --bg-transparency: 0.65;        /* Background transparency */
+    --border-transparency: 0.1;     /* Border transparency */
+    --progress-color: #4CAF50;      /* Progress bar color */
+    --progress-bg: rgba(255, 255, 255, 0.2); /* Progress background */
+}
+
+.widget-container {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, rgba(30, 30, 30, var(--bg-transparency)), rgba(50, 50, 50, var(--bg-transparency)));
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-family: 'Arial', sans-serif;
+    color: #ffffff;
+    max-width: 450px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, var(--border-transparency));
+    transition: all 0.3s ease;
+}
+
+.widget-container.playing {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.widget-container.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+.album-art-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.album-art {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: opacity 0.3s ease;
+}
+
+.music-note {
+    font-size: 24px;
+    color: var(--progress-color);
+    animation: pulse 2s infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.track-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.track-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+}
+
+.track-artist {
+    font-size: 14px;
+    color: #cccccc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 8px;
+}
+
+.progress-container {
+    width: 100%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--progress-bg);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--progress-color), #45a049);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+
+.time-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #999999;
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading state for album art */
+.album-art[src=""] {
+    display: none !important;
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .widget-container {
+        padding: 8px 12px;
+        max-width: 320px;
+    }
+
+    .album-art-container {
+        width: 50px;
+        height: 50px;
+        margin-right: 12px;
+    }
+
+    .album-art {
+        width: 50px;
+        height: 50px;
+    }
+
+    .track-title {
+        font-size: 14px;
+    }
+
+    .track-artist {
+        font-size: 12px;
+    }
+
+    .time-info {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 300px) {
+    .widget-container {
+        padding: 6px 10px;
+        max-width: 280px;
+    }
+
+    .album-art-container {
+        width: 45px;
+        height: 45px;
+        margin-right: 10px;
+    }
+
+    .album-art {
+        width: 45px;
+        height: 45px;
+    }
+
+    .track-title {
+        font-size: 13px;
+    }
